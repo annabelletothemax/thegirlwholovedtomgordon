@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Navigation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class ="navigation-page">
+    
+    <audio id="woodsopeningsound" src="audio/woodsopeningsound.wav" loop autoplay></audio>
+
+    <div class="crosshair-map">
+        <div class="map-vertical">
+        <a href="walkman.html" class="map-node blue">1.WALKMAN</a>
+        <div class="line-vertical solid blue-line">
+        </div>
+        </div>
+        <div class="map-horizontal">
+        <a href="tomgordonpage.html" class="map-node red">4.TOM GORDON</a>
+        <div class="line-horizontal dashed green-line">
+        </div>
+        <div class="center-trisha">TRISHA</div>
+        <div class="line-horizontal dashed yellow-line"></div>
+        <a href="gods.html" class="map-node yellow">2.GODS</a>
+        </div>
+        <div class="map-vertical">
+        <div class="line-vertical solid white-line">
+        </div>
+        <a href="body.html" class="map-node pink">3.BODY</a>
+        </div>
+    </div>
+    <span id="key-btn" class="map-node white">KEY</span>
+    <div id="key-overlay" class="key-overlay">
+        <span id="close-key" class="map-node white close-key">CLOSE</span>
+        <div class="key-text">
+            <p>Trisha is at the center of the four major forces pulling on her across nine days in the wilderness.</p>
+            <p><span class="blue">WALKMAN</span> — reality and distance from the outside world. Play with the radio to catch different broadcasts as she moves deeper into the woods.</p>
+            <p><span class="yellow">GODS</span> — fear and hallucination. Click each spirit and the underlined words in their quotes to uncover context about what haunts her in the trail.</p>
+            <p><span class="pink">BODY</span> — physical survival across nine days. Drag each organ back into place to trace her path from the stream, through the swamp, to the road, each representing one of her vitals.</p>
+            <p><span class="red">TOM GORDON</span> — faith and endurance. You can explore her baseball cap to see how her idol keeps her alive.</p>
+            <p>Each color represents a different force, and each force has a driving symbol(s).</p>
+            <p>Solid lines mark physical experiences; dashed ones mark psychological.</p>
+        </div>
+    </div>
+
+    <script>
+        const keyBtn = document.getElementById("key-btn");
+        const keyOverlay = document.getElementById("key-overlay");
+        const closeKey = document.getElementById("close-key");
+
+        keyBtn.addEventListener("click", () => {
+            keyOverlay.classList.add("open");
+        });
+
+        closeKey.addEventListener("click", () => {
+            keyOverlay.classList.remove("open");
+        });
+    </script>
+    
+ </body>
+</html>

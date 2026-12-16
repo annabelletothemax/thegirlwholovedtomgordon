@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Walkman</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class ="walkman-page">
+    <img src="images/walkman.png" alt="walkman-real" class="walkman">
+
+    <p id="signal-status">click anywhere to power on, then hover for a signal</p>
+
+    <audio id="static-sound" src="audio/static.m4a"></audio>
+    <audio id="clip1" src="audio/backstreetboys.mp3"></audio>
+    <audio id="clip2" src="audio/allison.m4a" data-boost="20"></audio>
+    <audio id="clip3" src="audio/ansh.mov.m4a"></audio>
+    <audio id="clip4" src="audio/brandon.m4a"></audio>
+    <audio id="clip5" src="audio/britton.m4a"></audio>
+
+    <div class="hotspot" id="spot1" data-audio="clip1"></div>
+    <div class="hotspot" id="spot2" data-audio="clip2"></div>
+    <div class="hotspot" id="spot3" data-audio="clip3"></div>
+    <div class="hotspot" id="spot4" data-audio="clip4"></div>
+    <div class="hotspot" id="spot5" data-audio="clip5"></div>
+
+    <script>
+  let radioOn = false;
+  let audioCtx = null;
+  let activeClip = null;
+  let tuneTimer = null;
+  const staticSound = document.getElementById('static-sound');
+  staticSound.loop = true; // Keeps static humming while searching
+  const hotspots = document.querySelectorAll('.hotspot');
+
+  function setupRadioFilter() {
+    if (audioCtx) return;
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    const highpass = audioCtx.createBiquadFilter();
+    highpass.type = 'highpass';
+    highpass.frequency.value = 350;
+
+    const lowpass = audioCtx.createBiquadFilter();
+    lowpass.type = 'lowpass';
+    lowpass.frequency.value = 2800;
+
+    highpass.connect(lowpass);
+    lowpass.connect(audioCtx.destination);
+
+    document.querySelectorAll('audio:not(#static-sound)').forEach((clip) => {
+      const source = audioCtx.createMediaElementSource(clip);
+      const gainNode = audioCtx.createGain();
+      gainNode.gain.value = parseFloat(clip.dataset.boost) || 1; // Boosts quiet clips!
+      source.connect(gainNode);
+      gainNode.connect(highpass);
+    });
+  }
+
+  // Click once anywhere to turn the radio on and start static
+  document.addEventListener('click', () => {
+    setupRadioFilter();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    if (!radioOn) {
+      radioOn = true;
+      staticSound.volume = 0.5;
+      staticSound.play();
+    }
+  });
+
+  // Hovering over any hotspot tunes straight into it
+  hotspots.forEach((spot) => {
+    spot.addEventListener('mouseenter', () => {
+      if (!radioOn) return;
+
+      clearTimeout(tuneTimer);
+      if (activeClip) {
+        activeClip.pause();
+        activeClip.currentTime = 0;
+      }
+
+      spot.classList.add('found'); // Lights up immediately!
+
+      // Loud static burst for 0.5s while "tuning in"
+      staticSound.volume = 0.85;
+      if (staticSound.paused) staticSound.play();
+
+      const clip = document.getElementById(spot.dataset.audio);
+      activeClip = clip;
+
+      tuneTimer = setTimeout(() => {
+        staticSound.volume = 0.15; // Drops to soft background hum under voice
+        clip.currentTime = 0;
+        clip.volume = 1;
+        clip.play();
+      }, 500);
+    });
+
+    // Moving away returns to loud searching static
+    spot.addEventListener('mouseleave', () => {
+      if (!radioOn) return;
+      clearTimeout(tuneTimer);
+      if (activeClip) {
+        activeClip.pause();
+        activeClip.currentTime = 0;
+        activeClip = null;
+      }
+      staticSound.volume = 0.5;
+    });
+  });
+</script>
+
+ </body>
+</html>

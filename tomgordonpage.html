@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TGWLTG Project</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="tomgordon-page">
+    <main class="cap-stage">
+        <div class="cap-stack">
+            <img src="images/cap.png" class="cap-layer" id="img-cap" alt="cap">
+            <img src="images/logo.png" class="cap-layer" id="img-logo" alt="logo">
+            <img src="images/signature.png" class="cap-layer" id="img-signature" alt="TG signature">
+
+            <div class="cap-hotspot" id="spot-cap" data-target="text-cap"></div>
+            <div class="cap-hotspot" id="spot-logo" data-target="text-logo"></div>
+            <div class="cap-hotspot" id="spot-signature" data-target="text-signature"></div>
+        </div>
+
+        <div class="cap-text" id="text-cap">
+            <p>" No, Number 36 simply waited for the batter to finish all of his diddle-dediddling. He was so still in his bright white uniform as he waited for the batter to be ready. And then, of course, there was the thing he did whenever he succeeded in getting the save. That thing as he left the mound. She loved that. "</p>
+        </div>
+
+        <div class="cap-text" id="text-signature">
+            <p>" Trisha took out her Red Sox cap—now battered and sweatstained and smeared with bits of the forest—and ran her finger across the bent brim. Her best thing. Her father had gotten Tom Gordon to sign it for her, had sent it to Fenway Park with a letter saying Tom was his daughter’s favorite player, and Tom (or his accredited representative) had sent it back in the stamped, self addressed envelope her father had provided, autographed across the visor. She guessed it was still her best thing. "</p>
+        </div>
+
+        <div class="cap-text" id="text-logo">
+            <p>" To escape them, Trisha opened the door to her favorite fantasy. She took out her Red Sox cap and looked at the signature written across the brim in broad black felt-tip strokes; this helped get her in the mood. It was Tom Gordon’s signature... Tom Gordon was Trisha’s and her Dad’s favorite Red Sox player. "</p>
+        </div>
+    </main>
+
+    <script>
+        document.querySelectorAll('.cap-hotspot').forEach(spot => {
+            spot.addEventListener('click', () => {
+                const target = document.getElementById(spot.dataset.target);
+                target.classList.toggle('visible');
+            });
+        });
+    </script>
+</body>
+</html>

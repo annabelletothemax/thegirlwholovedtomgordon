@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Godofthelost</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class ="godofthelost-page">
+    <div class="story-container">
+        <p><span class="hidden-word h1">It pushed back</span></p>
+        <p><span class="visible-word">its</span> <span class="trigger-word" data-reveal="h1">hood</span>.</p>
+        <p><span class="hidden-word h2">There was </span><span class="visible-word">no</span> <span class="trigger-word" data-reveal="h2">face</span><span class="hidden-word h3"> there,</span></p>
+        <p><span class="hidden-word h3">only a misshapen </span><span class="trigger-word" data-reveal="h3">head</span> <span class="visible-word">made of wasps.</span></p>
+        <p><span class="hidden-word h4">They crawled over each other,</span></p>
+        <p><span class="trigger-word" data-reveal="h4">jostling</span></p>
+        <p><span class="hidden-word h5">and </span><span class="trigger-word" data-reveal="h5">buzzing…</span></p>
+        <p><span class="hidden-word h6">The head hummed as </span><span class="visible-word">the </span><span class="trigger-word" data-reveal="h6">flies</span> <span class="hidden-word h7"> had hummed </span> <span class="visible-word">on the </span><span class="trigger-word" data-reveal="h7">deer’s</span> <span class="hidden-word h8">ragged </span><span class="trigger-word" data-reveal="h8">neck</span><span class="hidden-word h9">;</span></p>
+        <p><span class="hidden-word h9">it hummed as though the </span><span class="visible-word">the </span><span class="trigger-word" data-reveal="h9">creature</span> <span class="visible-word">in the black robe </span><span class="hidden-word h10">had</span></p>
+        <p><span class="visible-word">a motor for a </span><span class="trigger-word" data-reveal="h10">brain</span><span class="hidden-word h10">.</span></p>
+    </div>
+
+    <script>
+        document.querySelectorAll('.trigger-word').forEach(word => {
+            word.addEventListener('click', () => {
+                const revealClass = word.getAttribute('data-reveal');
+                document.querySelectorAll(`.${revealClass}`).forEach(hiddenWord => {
+                    hiddenWord.classList.remove('hidden-word');
+                    hiddenWord.classList.add('visible-word');
+                });
+            });
+        });
+    </script>
+ </body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TGWLTG Project</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class ="body-page">
+    
+<audio id="heartbeatopeningsound" src="audio/heartbeatopeningsound.wav" loop></audio>
+
+<main class="operation-board">
+    <div class="day-timeline">
+        <span class="day-label">day 1</span>
+        <div class="timeline-track">
+            <div class="timeline-line"></div>
+            <span class="day-node" data-day="1"></span>
+            <span class="day-node" data-day="2"></span>
+            <span class="day-node" data-day="3"></span>
+            <span class="day-node" data-day="4"></span>
+            <span class="day-node" data-day="5"></span>
+            <span class="day-node" data-day="6"></span>
+            <span class="day-node" data-day="7"></span>
+            <span class="day-node" data-day="8"></span>
+            <span class="day-node" data-day="9"></span>
+        </div>
+        <span class="day-label">day 9</span>
+    </div>
+
+    <aside class="analysis-drawer" id="analysis-drawer">
+        <div id="analysis-content"></div>
+    </aside>
+
+    <section class="trisha-stage">
+        <img src="images/trishabody.png" class="trisha-body" alt="trisha-body">
+        <div class="drop-zone" id="zone-esophagus" data-organ="organ-esophagus"></div> 
+        <div class="drop-zone" id="zone-heart" data-organ="organ-heart"></div> 
+        <div class="drop-zone" id="zone-bowels" data-organ="organ-bowels"></div>
+    </section>
+
+    <section class="organ-tray">
+        <img src="images/esophagus.png" class="organ-piece" id="organ-esophagus" draggable="true">
+        <img src="images/bowels.png" class="organ-piece" id="organ-bowels" draggable="true">
+        <img src="images/heart.png" class="organ-piece" id="organ-heart" draggable="true">
+    </section>
+
+    <script>
+
+const drawer = document.getElementById("analysis-drawer");
+const content = document.getElementById("analysis-content");
+const stage = document.querySelector(".trisha-stage");
+let placedCount = 0;
+let activeOrgan = null;
+let startX = 0, startY = 0;
+let baseTransform = "";
+
+document.querySelectorAll(".organ-piece").forEach(organ => {
+    organ.addEventListener("mousedown", e => {
+        e.preventDefault();
+        activeOrgan = organ;
+        startX = e.clientX;
+        startY = e.clientY;
+        baseTransform = getComputedStyle(organ).transform;
+        if (baseTransform === "none") baseTransform = "";
+        organ.style.cursor = "grabbing";
+        organ.style.zIndex = "50";
+    });
+});
+
+window.addEventListener("mousemove", e => {
+    if (!activeOrgan) return;
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+    activeOrgan.style.transform = `translate(${dx}px, ${dy}px) ${baseTransform}`;
+});
+
+window.addEventListener("mouseup", e => {
+    if (!activeOrgan) return;
+    const organ = activeOrgan;
+    activeOrgan = null;
+    organ.style.cursor = "grab";
+    organ.style.zIndex = "";
+
+    const zone = document.querySelector(`.drop-zone[data-organ="${organ.id}"]`);
+    const zoneRect = zone.getBoundingClientRect();
+    const zoneCenterX = zoneRect.left + zoneRect.width / 2;
+    const zoneCenterY = zoneRect.top + zoneRect.height / 2;
+
+    const distance = Math.hypot(e.clientX - zoneCenterX, e.clientY - zoneCenterY);
+
+    
+
+    if (distance < 90) {
+        organ.style.visibility = "hidden";
+        zone.style.display = "none";
+
+        const snapped = document.createElement("img");
+        snapped.src = organ.src;
+        snapped.className = "snapped-organ";
+        stage.appendChild(snapped);
+
+        placedCount++;
+
+        playSnap();
+        
+        showAnalysis(organ.id);
+    } else {
+        organ.style.transform = "";
+    }
+});
+
+function playSnap() {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(180, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(45, ctx.currentTime + 0.08);
+
+    gain.gain.setValueAtTime(0.6, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.08);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    osc.start();
+    osc.stop(ctx.currentTime + 0.08);
+}
+
+function showAnalysis(id) {
+    const data = organData[id];
+    drawer.classList.add("active");
+
+    let html = `
+        <p style="margin: 0 0 0.5rem;">Day: ${data.day}</p>
+        <p style="margin: 0 0 0.5rem;">Status: ${data.status}</p>
+        <p style="margin: 0 0 0.5rem;">Location: ${data.location}</p>
+        <p style="margin: 0 0 0.5rem;">Organ: ${data.organ}</p>
+        <p style="line-height: 1.5; margin: 0 0 1rem;">${data.text}</p>
+        <p style="font-style: italic; line-height: 1.5; margin: 0;">${data.quote}</p>
+    `;
+
+
+    content.innerHTML = html;
+
+    data.days.forEach(d => {
+        const node = document.querySelector(`.day-node[data-day="${d}"]`);
+        node.classList.add("lit", "flash");
+        setTimeout(() => node.classList.remove("flash"), 700);
+    });
+}
+
+
+const organData = {
+    "organ-esophagus": {
+        day: "1–2",
+        days: [1, 2],
+        status: "Instinct",
+        location: "The stream",
+        organ: "Esophagus",
+        text: 'After being lost in the woods for hours, Trisha realizes that, perhaps, a stream can lead her out. However, it only leads her deeper into the Maine wilderness--- like food traveling down the esophagus.',
+        quote: "“But in the end running water had to lead you out because it always ran to the sea, and there were no woods there...”"
+    },
+    "organ-bowels": {
+        day: "3–6",
+        days: [3, 4, 5, 6],
+        status: "Surviving",
+        location: "The wilderness",
+        organ: "Bowels",
+        text: "The stream empties into the swamp--- the nastiest, densest part of the wilderness--- where Trisha navigates through mud and thick vegetation. The days after are some of her worst--- poisoned by river-water, stalked by a bear, and haunted by endless hallucinations of Pepsi, Tom Gordon, and the Gods. ",
+        quote: "“The ground in which they stood was swampy and wet. Rising from at pools of standing water were turtleback hummocks covered with grass and swatches of weeds. The air hummed with mosquitoes and danced with dragonflies. Now there were more woodpeckers jackhammering away, dozens of them by the sound. So many dead trees, so little time.”"
+    },
+    "organ-heart": {
+        day: "7–9",
+        days: [7, 8, 9],
+        status: "Endgame",
+        location: "The road",
+        organ: "Heart",
+        text: "By this time, Trisha has been lost for a week. She stumbles upon a man-made meadow during a coughing fit, and finds an old iron ringbolt in the ground, the remnants of gate-post, and finally, a small dirt road. The entire book boils down to her final showdown against the God of the Lost, where she channels Tom Gordon and all of her energy to stand her ground. Later, in the hospital, she wakes up, fully changed by her journey. ",
+        quote: "“It was as if unseen hands had grasped her beneath the angles of her jaw. Slowly, not wanting to but helpless to resist, Trisha raised her head. She looked up. She looked into the bear-thing’s empty eyes and understood it meant to kill her no matter what. Courage was not enough. But so what? If a little courage was all you had, so what? It was time to close.”"
+    }
+};
+
+
+
+</script>
+</main>
+</body>
+</html>

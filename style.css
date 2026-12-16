@@ -1,0 +1,719 @@
+body {
+    margin: 0;
+    height: 100vh;
+    background-color: #050505;
+    color: #e8e8e8;
+    font-family: "IM Fell English", serif;
+}
+
+.opening-page {
+    background-image: url("images/woodsopeningimage.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+
+h1 {
+    position: absolute;
+    top: 78%;
+    left: 3%;
+    margin: 0;
+    color: #b81d1d;
+    font-family: "IM Fell English", sans-serif;
+    font-size: 3rem;
+}
+
+p {
+    position: absolute;
+    top: 86%;
+    left: 3.7%;
+    margin: 0;
+    color: #b81d1d;
+    font-family: "IM Fell English", sans-serif;
+    font-size: 1.1rem;
+}
+
+.trisha-opening-img {
+    position: absolute;
+    top: 60%;
+    left: 48%;
+    transform: translate(-50%, -50%);
+    width: 220px;
+    animation: eerie-pulse 1s infinite ease-in-out;
+}
+
+@keyframes eerie-pulse {
+    0% {
+        filter: drop-shadow(0 0 6px rgba(233, 0, 0, 0.15));
+    }
+    50% {
+        filter: drop-shadow(0 0 10px rgba(233, 0, 0, 0.99));
+    }
+    100% {
+        filter: drop-shadow(0 0 6px rgba(233, 0, 0, 0.15));
+    }
+}
+
+.blackout-effect {
+position: fixed;
+top: 0%;
+left: 0%;
+width: 100%;
+height: 100%;
+background-color: black;
+z-index: 999;
+transition: opacity 2s ease;
+}
+
+.blackout-effect.fade-out {
+    opacity: 0%;
+    pointer-events: none;
+}
+
+.navigation-page {
+    background-image: url("images/navigationpagebackground.gif");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.crosshair-map {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.map-vertical {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.map-horizontal {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.line-vertical {
+    width:0px;
+    height: 300px;
+    margin: 15px;
+    border: none;
+    border-left-width: 2px;
+    opacity: 0.7
+}
+
+
+.line-horizontal {
+    width:300px;
+    height:0px;
+    margin: 30px;
+    border: none;
+    border-top-width: 2px;
+    opacity: 0.7
+}
+
+.solid { 
+    border-left-style: solid; 
+    border-top-style: solid;
+}
+
+.dashed { 
+    border-left-style: dashed; 
+    border-top-style: dashed;
+}
+
+.map-node{
+    text-decoration: none;
+    font-size: 1.4rem;
+    text-shadow: 0 0 8px rgba(0,0,0,0.9);
+    text-align: center;
+    width: 180px;
+}
+
+.center-trisha {
+    font-size: 1.4rem;
+    text-shadow: 0 0 8px rgba(0,0,0,0.9);
+    color: #e8e8e8;
+}
+
+.blue {
+color: #64a4ce;
+}
+
+.red {
+color: #b81d1d;}
+
+.pink {
+color: #c98bb9
+}
+
+.yellow {
+color: #ffde7d;
+}
+
+.white {
+color:#e8e8e8;
+}
+
+.godofthelost-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.godofthelost-page p {
+    position: static;
+    color: #ffde7d;
+    font-size: 1.4rem;
+    margin: 14px 0;
+}
+
+.hidden-word {
+    display: none;
+}
+
+.trigger-word {
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.waspgod {
+    width: 450px;
+}
+
+@keyframes yellow-eerie-pulse {
+    0% {
+        filter: drop-shadow(0 0 6px rgba(255, 222, 125, 0.15));
+    }
+    50% {
+        filter: drop-shadow(0 0 10px rgba(255, 222, 125, 0.99));
+    }
+    100% {
+        filter: drop-shadow(0 0 6px rgba(255, 222, 125, 0.15));
+    }
+}
+
+.walkman {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 1000px;
+}
+
+.walkman-page {
+    background-color:#64a4ce
+
+}
+
+.god-carousel {
+    position: relative;
+    width: 900px;
+    height: 400px;
+    display: flex; 
+    justify-content: center; 
+    align-items: center;
+}
+
+.subaudible {
+    width: 450px;
+}
+
+.tomgordon {
+    width: 450px;
+}
+
+.gods-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.god-card {
+    position: absolute;
+    transition: all 0.5s ease, opacity 0.5s ease;
+    cursor: pointer;
+}
+
+.god-card.center {
+    transform: translateX(0) scale(1.15);
+    z-index: 3;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.god-card.left {
+    transform: translateX(-275px) scale(0.75);
+    z-index: 1;
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.god-card.right {
+    transform: translateX(275px) scale(0.75);
+    z-index: 1;
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.god-card.center img {
+animation: yellow-eerie-pulse 1s infinite ease-in-out;
+}
+
+#prev-btn {
+    font-family: "IM Fell English", serif;
+    font-size: 12rem;
+    background: none;
+    border: none;
+    color: #e8e8e8;
+}
+
+#next-btn {
+    font-family: "IM Fell English", serif;
+    font-size: 12rem;
+    background: none;
+    border: none;
+    color: #e8e8e8;
+}
+
+.body-page {
+    background-image: url("images/bodyforest.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#key-btn {
+    position: absolute;
+    top: 3%;
+    right: 3%;
+    cursor: pointer;
+    width:auto;
+}
+
+#signal-status {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    color: #e8e8e8;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    pointer-events: none;
+    animation: fadeHint 5s forwards;
+    font-size: 28px;
+    width: 80%;
+    text-align: center;
+    animation: fadeHint 3s forwards;
+}
+
+@keyframes fadeHint {
+    0% { opacity: 0; }
+
+20% { opacity: 1; }
+
+75% { opacity: 1; }
+
+100% { opacity: 0; }
+}
+
+
+/* hotspots */
+.hotspot {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    opacity: 0;
+    background: radial-gradient(circle, rgba(100, 181, 246, 0.45) 0%, transparent 70%);
+    box-shadow: 0 0 25px rgba(100, 181, 246, 0.5);
+    transition: opacity 0.8s ease;
+    z-index: 5;
+}
+
+ /*light up*/
+.hotspot.found {
+    opacity: 1;
+}
+
+#spot1 { top: 44%; left: 42%; }   /* Center */
+#spot2 { top: 58%; left: 10%; }   /* Bottom-left corner */
+#spot3 { top: 6%;  left: 8%; }   /* Upper-left corner */
+#spot4 { top: 12%; right: 10%; }  /* Upper-right corner */
+#spot5 { top: 62%; right: 10%; }  /* Bottom-right corner */
+
+.operation-board {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    min-height: 100vh;
+    padding: 2rem;
+    gap: 2rem;
+    box-sizing: border-box;
+}
+
+/* organs */
+.organ-tray {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-self: center;
+    gap: 1.5rem;
+    transform: translateY(-45px);
+}
+
+.organ-piece {
+    width: 340px;
+    cursor: grab;
+    margin: -110px;
+    user-select: none;
+    -webkit-user-drag: none;
+    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.75));
+}
+
+#organ-esophagus {
+    transform: translate(-15px, 110px) scale(1.3);
+    clip-path: inset(25% 35% 40% 35%);
+    z-index: 3;
+}
+
+#organ-bowels {
+    transform: translate(0px, 0px) scale(1.15);
+    clip-path: inset(42% 30% 15% 30%);
+    z-index: 2;
+}
+
+#organ-heart {
+    transform: translate(-25px, 5px) scale(1.35);
+    clip-path: inset(38% 34% 36% 36%);
+    z-index: 1;
+}
+
+/* trisha centered */
+.trisha-stage {
+    position: relative;
+    width: min(560px, 46vw);
+}
+
+.trisha-body {
+    width: 100%;
+    display: block;
+    pointer-events: none;
+}
+
+/* drop zones */
+.drop-zone {
+    position: absolute;
+    border: 1px dashed rgba(255, 255, 255, 0.35);
+    border-radius: 50%;
+    z-index: 10;
+}
+
+#zone-esophagus { top: 44%; left: 45%; width: 10%; height: 10%; }
+#zone-heart     { top: 50%; left: 49%; width: 11%; height: 10%; }
+#zone-bowels    { top: 56%; left: 42%; width: 16%; height: 14%; }
+
+/* overlay */
+.snapped-organ {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* square */
+.analysis-drawer {
+    justify-self: center;
+    width: 340px;
+    background: transparent;
+    border: none;
+    padding: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+    text-shadow: 0 2px 10px #000000, 0 0 25px rgba(0, 0, 0, 0.8);
+}
+
+.analysis-drawer * {
+    font-family: 'IM Fell English', serif !important;
+    font-size: 1.05rem !important;
+    font-weight: normal !important;
+}
+
+.analysis-drawer.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+#analysis-content p {
+    position: static;
+    color: #c98bb9;
+    margin: 0 0 0.75rem 0;
+}
+
+#key-btn {
+    cursor: pointer;
+}
+
+.key-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(12, 14, 11, 0.94);
+    z-index: 100;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+}
+
+.key-overlay.open {
+    display: flex;
+}
+
+.close-key {
+    position: fixed;
+    top: 2rem;
+    right: 2rem;
+    cursor: pointer;
+    width: auto;
+}
+
+.key-text p {
+    position: static;
+    font-family: 'IM Fell English', serif;
+    font-size: 1.15rem;
+    line-height: 1.6;
+    color: #e8e2d5;
+    margin: 0 0 1.15rem 0;
+}
+
+.key-text p {
+    font-family: 'IM Fell English', serif;
+    font-size: 1.15rem;
+    line-height: 1.6;
+    color: #e8e2d5;
+    margin: 0 0 1.15rem 0;
+}
+
+#key-btn {
+    position: fixed;
+    top: 2rem;
+    right: 2rem;
+    width: auto;
+    z-index: 50;
+    cursor: pointer;
+}
+
+.day-timeline {
+    position: fixed;
+    top: 2.2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(460px, 60vw);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 20;
+}
+
+.timeline-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: rgba(201, 139, 185, 0.35);
+    box-shadow: 0 0 8px rgba(201, 139, 185, 0.3);
+    z-index: 1;
+}
+
+.day-node {
+    position: relative;
+    z-index: 2;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #1a1d19;
+    border: 1.5px solid rgba(201, 139, 185, 0.55);
+    transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.day-node.lit {
+    background: #c98bb9;
+    border-color: #e3bdd9;
+    box-shadow: 0 0 10px #c98bb9, 0 0 20px rgba(201, 139, 185, 0.8);
+}
+
+.day-node.flash {
+    transform: scale(1.65);
+    box-shadow: 0 0 16px #fff, 0 0 30px #c98bb9;
+}
+
+.day-timeline {
+    position: fixed;
+    top: 2.2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    z-index: 20;
+}
+
+.timeline-track {
+    position: relative;
+    width: min(460px, 55vw);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.day-label {
+    font-family: 'IM Fell English', serif;
+    font-size: 0.9rem;
+    color: #c98bb9;
+    background: rgba(12, 14, 11, 0.85);
+    border: 1px solid rgba(201, 139, 185, 0.45);
+    padding: 0.15rem 0.5rem;
+    white-space: nowrap;
+}
+
+.timeline-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: rgba(201, 139, 185, 0.35);
+    box-shadow: 0 0 8px rgba(201, 139, 185, 0.3);
+    z-index: 1;
+}
+
+.day-node {
+    position: relative;
+    z-index: 2;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #1a1d19;
+    border: 1.5px solid rgba(201, 139, 185, 0.55);
+    transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.day-node.lit {
+    background: #c98bb9;
+    border-color: #e3bdd9;
+    box-shadow: 0 0 10px #c98bb9, 0 0 20px rgba(201, 139, 185, 0.8);
+}
+
+.day-node.flash {
+    transform: scale(1.65);
+    box-shadow: 0 0 16px #fff, 0 0 30px #c98bb9;
+}
+
+.tomgordon-page {
+    margin: 0;
+    min-height: 100vh;
+    background-image: url("images/baseballfield.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cap-stack {
+    position: relative;
+    width: min(560px, 75vw);
+}
+
+.cap-layer {
+    display: block;
+    pointer-events: none;
+}
+
+#img-cap {
+    width: 100%;
+}
+
+#img-logo {
+    position: absolute;
+    width: 100%;
+    top: 0%;
+    left: 0%;
+}
+
+#img-signature {
+    position: absolute;
+    width: 100%;
+    top: 0%;
+    left: 0%;
+}
+
+.cap-stage {
+    width: 300%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cap-hotspot {
+    position: absolute;
+    cursor: pointer;
+}
+
+#spot-signature { top: 20%; left: 16%; width: 28%; height: 55%; z-index: 2; }
+#spot-logo      { top: 24%; left: 50%; width: 17%; height: 26%; z-index: 3; }
+#spot-cap       { top: 50%; left: 44%; width: 42%; height: 22%; z-index: 1; }
+
+.cap-text {
+    position: fixed;
+    width: 280px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+    text-shadow: 0 2px 10px #000000, 0 0 22px rgba(0, 0, 0, 0.9);
+    z-index: 10;
+}
+
+.cap-text.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.cap-text p {
+    position: static;
+    color: #e8e8e8;
+    font-family: "IM Fell English", serif;
+    font-size: 1.05rem;
+    line-height: 1.5;
+    margin: 0 0 0.75rem 0;
+}
+
+/* 1: upper-left outfield/3rd base */
+#text-cap {
+    top: 14%;
+    left: 4%;
+}
+
+/* 2: lower-left foul grass */
+#text-signature {
+    bottom: 10%;
+    left: 4%;
+}
+
+/* 3: right side / 1st base */
+#text-logo {
+    top: 22%;
+    right: 4%;
+    width: 310px;
+}

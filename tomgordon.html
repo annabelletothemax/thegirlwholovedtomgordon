@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Godofthelost</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class ="godofthelost-page">
+    <div class="story-container">
+        <p><span class="visible-word">She wasn't sure</span></p> 
+        <p><span class="visible-word">she trusted this guy.</span></p>
+        <p><span class="hidden-word h1">If he’d said he was the God of Tom Gordon, she knew damned well she wouldn’t have trusted him. </span></p>
+        <p><span class="visible-word">She could </span><span class="trigger-word" data-reveal="h1">believe</span><span class="visible-word"> a lot of things,</span></p>
+        <p><span class="visible-word">but not</span><span class="hidden-word h2"> that God looked like </span><span class="visible-word"> her fourth-grade </span><span class="trigger-word" data-reveal="h2">teacher</span><span class="visible-word">.</span></p>
+    </div>
+
+    <script>
+        document.querySelectorAll('.trigger-word').forEach(word => {
+            word.addEventListener('click', () => {
+                const revealClass = word.getAttribute('data-reveal');
+                document.querySelectorAll(`.${revealClass}`).forEach(hiddenWord => {
+                    hiddenWord.classList.remove('hidden-word');
+                    hiddenWord.classList.add('visible-word');
+                });
+            });
+        });
+    </script>
+ </body>
+</html>
